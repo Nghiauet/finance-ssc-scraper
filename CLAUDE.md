@@ -58,7 +58,9 @@ Settings loaded from `.env` via pydantic-settings (`app/config.py`). See `.env.e
 - **Server**: `ROOT_PATH` — set when behind a reverse proxy subpath (e.g., `/ssc-portal`). Also passed as `VITE_BASE_PATH` build arg for frontend.
 - **Scraper**: `MAX_CONCURRENT_SCRAPES` (default 1), `SCRAPE_HEADLESS` (default true)
 - **LLM Conversions**: `MAX_CONCURRENT_CONVERSIONS` (default 3) — concurrent PDF-to-markdown jobs
-- **RAG / Embeddings**: `EMBEDDING_DIMENSION` (default 1536), `AUTO_EMBED_AFTER_CONVERSION` (default true) — auto-embed after markdown conversion
+- **RAG / Embeddings**: `AUTO_EMBED_AFTER_CONVERSION` (default true) — auto-embed after markdown conversion. The embedding dimension is per embedding config (`llm_configs.embedding_dimension`); `EMBEDDING_DIMENSION` is not a setting (docker-compose still passes it, harmlessly)
+- **Local server**: `HOST` / `PORT` (default `0.0.0.0` / 8000) for `uv run ssc-api`
+- `Settings` forbids extra keys from `.env`: an unknown key in `.env` stops the app at import (environment variables that are not settings are ignored). Keep `.env.example` to real settings only
 
 If you change environment variables, update `.env.example`, `README.md`, and any Docker environment wiring.
 
