@@ -88,5 +88,5 @@ If you change environment variables, update `.env.example`, `README.md`, and any
 - Verify `uv run python -c "from app.main import app"` succeeds (catches import and startup errors)
 - For frontend: `cd frontend && npm run build` succeeds (catches TypeScript errors)
 - Check that `/docs` remains available behind auth
-- If touching frontend, rebuild Docker (`docker compose up -d --build`) and verify pages render
+- If touching frontend, verify pages with the Vite dev server; rebuild Docker only when asked to revive the stack
 - If touching file serving, verify `/content` uses inline disposition and `/download` uses attachment
